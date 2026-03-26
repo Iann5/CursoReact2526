@@ -94,10 +94,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     checkAuth();
   }, []);
-
-  return (
-    <AuthContext.Provider
-      value={{
+  const value = {
         user,
         token,
         loading,
@@ -110,7 +107,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         register,
         logout,
         checkAuth,
-      }}
+      }
+  return (
+    <AuthContext.Provider
+      value={value}
     >
       {children}
     </AuthContext.Provider>

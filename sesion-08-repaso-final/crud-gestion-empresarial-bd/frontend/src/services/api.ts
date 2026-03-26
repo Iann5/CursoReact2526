@@ -1,4 +1,4 @@
-import type { Company, CreateCompanyDTO } from "../types";
+import type { AuthResponse, Company, CreateCompanyDTO, LoginDTO, RegisterDTO } from "../types";
 
 // [companies]
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
@@ -137,3 +137,38 @@ export const companiesAPI = {
     return response.json();
   },
 };
+
+
+const authAPI = {
+   async login(data: LoginDTO): Promise<AuthResponse> {
+    const response = await fetch(`${API_URL}/auth/login`, {
+      method: "POST",
+      headers: getHeaders(),
+      body: JSON.stringify(data),
+    });
+    if(!response.ok){
+      throw new Error("Error al iniciar sesión")
+    }
+    return response.json();
+   },
+   async getMe(): Promise<{ user:user }> {
+    const response = await fetch(`${API_URL}/auth/me`, {
+      headers: getHeaders(),
+    });
+    if(!response.ok){
+      throw new Error("Error al obtener información del usuario")
+    }
+    return response.json();
+   },
+   async register(data: RegisterDTO): Promise<AuthResponse>{
+    const response = await fetch(`${API_URL}/auth/login`, {
+      method: "POST",
+      headers: getHeaders(),
+      body: JSON.stringify(data),
+    });
+    if(!response.ok){
+      throw new Error("Error al registrarse")
+    }
+    return response.json();
+   }
+}
